@@ -26,7 +26,7 @@
 
 <label for="bill">Bill</label>
 <input id="bill" inputmode="decimal" autocomplete="off" aria-describedby="bill-msg">
-<p class="msg" id="bill-msg"></p>
+<p class="msg" id="bill-msg" aria-live="polite"></p>
 
 <div class="presets" role="group" aria-label="Tip presets">
   <button type="button" aria-pressed="false">10 %</button>
@@ -36,11 +36,11 @@
 
 <label for="tip">Tip %</label>
 <input id="tip" inputmode="decimal" autocomplete="off" value="15" aria-describedby="tip-msg">
-<p class="msg" id="tip-msg"></p>
+<p class="msg" id="tip-msg" aria-live="polite"></p>
 
 <label for="people">People</label>
 <input id="people" inputmode="numeric" autocomplete="off" value="1" aria-describedby="people-msg">
-<p class="msg" id="people-msg"></p>
+<p class="msg" id="people-msg" aria-live="polite"></p>
 
 <div aria-label="Results" role="group" hidden>
   <p>Tip <output aria-label="Tip"></output></p>
