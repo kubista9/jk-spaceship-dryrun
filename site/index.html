@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip split</title>
+<style>
+  body { font: 1.125rem/1.4 system-ui, sans-serif; color: #1a1a1a; background: #fff; margin: 0 auto; max-width: 28rem; padding: 1rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+  label { display: block; font-weight: 600; margin-top: 1rem; }
+  input, button { font: inherit; min-height: 3rem; border: 2px solid #595959; border-radius: .5rem; background: #fff; color: inherit; }
+  input { width: 100%; box-sizing: border-box; padding: 0 .75rem; }
+  .presets { display: flex; gap: .5rem; margin-top: 1rem; }
+  button { flex: 1; cursor: pointer; }
+  button[aria-pressed="true"] { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+  :focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  .msg { color: #b00020; margin: .25rem 0 0; min-height: 1.4em; }
+  [aria-label="Results"] { margin-top: 1rem; border-top: 2px solid #595959; }
+  [aria-label="Results"] p { display: flex; justify-content: space-between; margin: .5rem 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1>Tip split</h1>
+
+<label for="bill">Bill</label>
+<input id="bill" inputmode="decimal" autocomplete="off" aria-describedby="bill-msg">
+<p class="msg" id="bill-msg"></p>
+
+<div class="presets" role="group" aria-label="Tip presets">
+  <button type="button" aria-pressed="false">10 %</button>
+  <button type="button" aria-pressed="true">15 %</button>
+  <button type="button" aria-pressed="false">20 %</button>
+</div>
+
+<label for="tip">Tip %</label>
+<input id="tip" inputmode="decimal" autocomplete="off" value="15" aria-describedby="tip-msg">
+<p class="msg" id="tip-msg"></p>
+
+<label for="people">People</label>
+<input id="people" inputmode="numeric" autocomplete="off" value="1" aria-describedby="people-msg">
+<p class="msg" id="people-msg"></p>
+
+<div aria-label="Results" role="group" hidden>
+  <p>Tip <output aria-label="Tip"></output></p>
+  <p>Total <output aria-label="Total"></output></p>
+  <p><strong>Each person pays</strong> <output aria-label="Each person pays"></output></p>
+  <p>Rounding extra <output aria-label="Rounding extra"></output></p>
+</div>
+</main>
+<script type="module">
+  import { start } from './app.js';
+  start(document);
+</script>
+</body>
+</html>
