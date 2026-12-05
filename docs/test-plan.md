@@ -50,6 +50,7 @@ Generated inputs for the property-based tests, from a fixed seed so a failure ca
 During the build, implementers cannot edit these test files. A needed change goes back to the user.
 
 - `test/split.test.js`
+- `test/page.test.js`
 
 ## Not tested
 
