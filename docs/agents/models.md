@@ -7,4 +7,4 @@
 - Parallel implementers: 2
 - Token cap: 300k per attempt, 3M per run
 - Limits: free services only, no deadline
-- Visibility: private repo; hosting may need it public (architecture decides)
+- Visibility: public repo (ADR 0001)
