@@ -9,14 +9,17 @@ The amount before the tip.
 _Avoid_: check, amount
 
 **Tip**:
-The extra on top of the bill, as a percentage of it.
+The amount added on top of the bill.
 _Avoid_: gratuity
+
+**Tip %**:
+The tip as a percentage of the bill; what the person types or picks.
 
 **Total**:
 The bill plus the tip.
 
 **Share**:
-What one person pays, rounded up to the cent.
+What one person pays, rounded up to the cent. Shown on the page as "Each person pays".
 _Avoid_: portion, split
 
 **Rounding extra**:
