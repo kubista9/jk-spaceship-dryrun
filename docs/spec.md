@@ -33,8 +33,8 @@ Open the page, type the bill, keep or change the tip, set the number of people, 
 
 ## Functional requirements
 
-- FR-1: The page takes a bill (0.01 to 99,999.99), a tip (0 to 100 %, presets 10, 15 and 20, and custom) and people (1 to 50).
-- FR-2: Tip = bill × tip %; total = bill + tip.
+- FR-1: The page takes a bill (0.01 to 99,999.99), a tip (0 to 100 % with up to 2 decimals, presets 10, 15 and 20, and custom) and people (1 to 50).
+- FR-2: Tip = bill × tip %, rounded half-up to the cent; total = bill + tip.
 - FR-3: Share = total ÷ people, rounded up to the next cent; rounding extra = share × people − total.
 - FR-4: Results update on every input change.
 - FR-5: Invalid input shows a message next to its field and hides all results.
@@ -48,6 +48,7 @@ Open the page, type the bill, keep or change the tip, set the number of people, 
 ## Decisions
 
 - Shares round up, so the group never pays short. No ADR: easy to change.
+- All maths in whole cents, never in fractions of a currency unit, so it is exact ([research](research/1-money-maths.md)).
 
 ## Out of scope
 
