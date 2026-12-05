@@ -16,7 +16,7 @@ export function start(doc) {
 
   function update() {
     const v = Object.fromEntries(Object.entries(fields).map(([k, el]) => [k, el.value.trim()]));
-    for (const b of presets) b.setAttribute('aria-pressed', String(b.textContent.trim() === `${v.tip} %`));
+    for (const b of presets) b.setAttribute('aria-pressed', String(b.dataset.tip === v.tip));
     const r = split(v);
     for (const k in fields) $(`${k}-msg`).textContent = r.error === k && (k !== 'bill' || v.bill || billTouched) ? wrong[k] : '';
     results.hidden = Boolean(r.error);
@@ -28,11 +28,11 @@ export function start(doc) {
     set('Rounding extra', r.roundingExtra);
   }
 
+  fields.bill.addEventListener('input', () => { billTouched = true; });
   for (const el of Object.values(fields)) el.addEventListener('input', update);
-  fields.bill.addEventListener('input', () => { billTouched = true; update(); });
   for (const b of presets) {
     b.addEventListener('click', () => {
-      fields.tip.value = b.textContent.trim().replace(' %', '');
+      fields.tip.value = b.dataset.tip;
       update();
     });
   }
