@@ -4,3 +4,4 @@ scratch/
 node_modules/
 .lighthouseci/
 .DS_Store
+.security-audit/
